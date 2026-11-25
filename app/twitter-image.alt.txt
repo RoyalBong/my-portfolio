@@ -1,1 +1,1 @@
-Shayan Dutta - DevOps and Cloud Engineer. Portfolio featuring Java, Spring Boot, Docker, Jenkins and AWS projects.
+Shayan Dutta - Cloud Architect Enthusiast. Portfolio featuring AWS, cloud architecture, and AI-driven development projects.

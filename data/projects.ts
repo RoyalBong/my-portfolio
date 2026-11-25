@@ -18,17 +18,22 @@ const projectList: Project[] = [
 Unified EC2 Architecture Roadmap
 Firmbrain runs inside a consolidated full-stack framework engineered for a persistent, high-performance host model serving 30-60 corporate users:
 
-Firmbrain.AI/
+FirmBrain.AI/
 ├── frontend/               # Next.js Production Build (Port 3000)
 ├── backend/                # Python FastAPI Production App Core Server (Port 8000)
 ├── frontendcontext.md      # Configuration instructions for AI tools
-── backendcontext.md       # Target guidelines for Python backend execution
+└── backendcontext.md       # Target guidelines for Python backend execution
 
 Tech and Infrastructure Blueprint
-
 - Compute Plane Host: Single AWS EC2 t4g.small Instance (Ubuntu 24.04 LTS ARM64 Graviton Engine) running inside the Europe (Ireland) eu-west-1 (Dublin) region.
 - Network and Traffic Edge: Nginx Reverse Proxy managing server ports combined with Amazon Route 53 custom domain mappings and free Let's Encrypt SSL padlocks.
 - Data and RAG Layer: Fully decoupled database integrations utilizing Amazon S3 (asset uploads via pre-signed URL links), Amazon Textract (OCR parsing), Amazon DynamoDB (NoSQL vector indices), and Amazon Bedrock (Titan Embeddings plus Nova AI text engines).
+
+Key Design Decisions
+- Chose single EC2 Graviton instance for cost-efficient persistent hosting of 30–60 users
+- Used Nginx + Let's Encrypt + Route 53 for clean reverse-proxy and SSL termination
+- Decoupled storage (S3), vectors (DynamoDB), and inference (Bedrock) for multi-tenant isolation
+- Applied least-privilege IAM policies scoped per service
 
 Server Implementation and Activation
 System Execution Steps (On EC2)

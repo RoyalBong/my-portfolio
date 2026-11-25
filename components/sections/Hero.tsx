@@ -21,7 +21,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="chip inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium backdrop-blur-xl"
+            className="chip inline-flex items-center gap-2 px-4 py-2 text-sm font-medium border border-[var(--border-subtle)] backdrop-blur-xl"
           >
             <span className="relative flex size-2">
               <span className="absolute h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />

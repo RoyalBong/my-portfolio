@@ -30,15 +30,19 @@ export function Experience() {
               <p className="eyebrow text-xs font-bold uppercase tracking-[0.18em]">{e.period}</p>
               <h3 className="mt-1 text-xl font-bold">{e.role}</h3>
               <p className="text-sm opacity-60">{e.org}</p>
-              <p className="mt-3 text-sm leading-relaxed opacity-80">{e.summary}</p>
-              <ul className="mt-3 space-y-1.5">
-                {e.bullets.map((b) => (
-                  <li key={b} className="flex gap-2 text-sm opacity-75">
-                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-blue-400" />
-                    {b}
-                  </li>
-                ))}
-              </ul>
+              {e.summary && (
+                <p className="mt-3 text-sm leading-relaxed opacity-80">{e.summary}</p>
+              )}
+              {e.bullets.length > 0 && (
+                <ul className="mt-3 space-y-1.5">
+                  {e.bullets.map((b) => (
+                    <li key={b} className="flex gap-2 text-sm opacity-75">
+                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-blue-400" />
+                      {b}
+                    </li>
+                  ))}
+                </ul>
+              )}
               <div className="mt-4 flex flex-wrap gap-1.5">
                 {e.tags.map((t) => (
                   <span key={t} className="chip px-2.5 py-1 text-[11px]">
