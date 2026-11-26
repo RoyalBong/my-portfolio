@@ -17,20 +17,20 @@ export function ProfileImage({
   /** Lets callers request a smaller srcset for compact renders (e.g. avatars). */
   sizes?: string;
 }) {
-  const [src, setSrc] = useState("/profile.webp");
+  const [src, setSrc] = useState("/shayan-dutta-profile.png");
 
   return (
     <div className={`relative overflow-hidden ${className}`}>
       <Image
         src={src}
-        alt="Shayan Dutta"
+        alt="Shayan Dutta - Cloud Architect Enthusiast"
         width={900}
         height={1162}
         priority
         sizes={sizes}
         unoptimized={src.endsWith(".svg")}
         onError={() => setSrc("/profile.svg")}
-        className={`object-cover ${imgClassName}`}
+        className={`object-cover object-center ${imgClassName}`}
       />
     </div>
   );
