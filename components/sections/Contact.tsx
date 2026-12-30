@@ -24,7 +24,7 @@ export function Contact() {
         body: JSON.stringify(form),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.success) {
+      if (!res.ok || !data.ok) {
         setStatus("err");
         setError(data.error || "Something went wrong.");
         return;
