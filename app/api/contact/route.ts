@@ -1,11 +1,12 @@
 import { apiError, apiOk, cleanString, isValidEmail } from "@/lib/api-response";
 
 /**
- * Modular inquiry delivery layer.
+ * Inquiry delivery layer via Resend.
  *
- * Ready to plug in Resend, SendGrid, or a webhook via process.env.RESEND_API_KEY
- * (or similar). When no delivery env vars are configured it logs cleanly in
- * development and never crashes — the inquiry is still acknowledged as received.
+ * Sends contact form submissions to process.env.CONTACT_TO_EMAIL when
+ * process.env.RESEND_API_KEY is configured. In development without env vars
+ * it logs the inquiry and acknowledges without sending — the route never
+ * crashes and always returns a 200 to the client.
  */
 async function sendInquiry(payload: { name: string; email: string; message: string }) {
   const apiKey = process.env.RESEND_API_KEY;
@@ -17,23 +18,25 @@ async function sendInquiry(payload: { name: string; email: string; message: stri
     return;
   }
 
-  // Placeholder for provider integration. Example shape:
-  // if (apiKey) {
-  //   await fetch("https://api.resend.com/emails", {
-  //     method: "POST",
-  //     headers: {
-  //       Authorization: `Bearer ${apiKey}`,
-  //       "Content-Type": "application/json",
-  //     },
-  //     body: JSON.stringify({
-  //       from: "Portfolio <onboarding@resend.dev>",
-  //       to: toEmail,
-  //       subject: `New inquiry from ${payload.name}`,
-  //       reply_to: payload.email,
-  //       text: payload.message,
-  //     }),
-  //   });
-  // }
+  if (!apiKey || !toEmail) {
+    console.error("[contact] missing delivery env vars; inquiry not sent:", payload);
+    return;
+  }
+
+  await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from: "Portfolio <onboarding@resend.dev>",
+      to: toEmail,
+      subject: `New inquiry from ${payload.name}`,
+      reply_to: payload.email,
+      text: payload.message,
+    }),
+  });
 }
 
 export async function POST(request: Request) {
